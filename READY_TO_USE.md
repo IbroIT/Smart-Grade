@@ -93,7 +93,6 @@ Collections:
 ```
 Модель: tiiuae/falcon-7b-instruct
 API: Configured ✅
-Token: 
 ```
 
 ### .env.local

@@ -96,7 +96,6 @@ Database: Firestore
 ```
 Модель: tiiuae/falcon-7b-instruct
 API: https://api-inference.huggingface.co/
-Token: 
 ```
 
 ---
