@@ -92,12 +92,6 @@ Auth Domain: smart-grade21.firebaseapp.com
 Database: Firestore
 ```
 
-### Hugging Face
-```
-Модель: tiiuae/falcon-7b-instruct
-API: https://api-inference.huggingface.co/
-```
-
 ---
 
 ## 📱 Функциональность

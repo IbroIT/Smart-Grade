@@ -89,11 +89,7 @@ Collections:
   - submissions (ответы студентов)
 ```
 
-### Hugging Face
-```
-Модель: tiiuae/falcon-7b-instruct
-API: Configured ✅
-```
+
 
 ### .env.local
 ```
