@@ -1,0 +1,48 @@
+// Firestore Security Rules
+// Скопируйте это в Firestore Console -> Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection - only user can read/write their own document
+    match /users/{userId} {
+      allow read: if request.auth.uid == userId;
+      allow create: if request.auth.uid == userId;
+      allow update: if request.auth.uid == userId;
+      allow delete: if request.auth.uid == userId;
+    }
+
+    // Tasks - teachers can read/write, anyone (including anonymous) can read active ones
+    match /tasks/{taskId} {
+      allow read: if resource.data.active == true || 
+        (request.auth != null && 
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher');
+      allow create: if request.auth != null && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+      allow update: if request.auth != null && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+      allow delete: if request.auth != null && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+    }
+
+    // Submissions - students can create (authenticated or anonymous), teachers can read their own tasks' submissions
+    match /submissions/{submissionId} {
+      allow read: if request.auth != null && 
+        get(/databases/$(database)/documents/tasks/$(resource.data.taskId)).data.createdBy == request.auth.uid;
+      // Allow anyone (authenticated or anonymous) to create submissions
+      allow create: if true;
+      // Only authenticated teachers can update/grade submissions
+      allow update: if request.auth != null && 
+        get(/databases/$(database)/documents/tasks/$(resource.data.taskId)).data.createdBy == request.auth.uid;
+      allow delete: if request.auth != null && 
+        get(/databases/$(database)/documents/tasks/$(resource.data.taskId)).data.createdBy == request.auth.uid;
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null && 
+        resource.data.toUser == request.auth.uid;
+      allow create: if request.auth != null;
+    }
+  }
+}
